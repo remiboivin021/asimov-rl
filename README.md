@@ -102,15 +102,25 @@ Badges below show the intended stack. Only Python is used today; the rest is **p
 <!-- GETTING STARTED -->
 ## Getting Started
 
-No setup or run procedure is available: the dependency and entry-point files (`sim/mujoco/requirements.txt`, `sim/mujoco/main.py`, `src/pyproject.toml`) are empty. This section will be filled once a tested command exists.
+The simulation entry point (`sim/mujoco/main.py`) and `src/pyproject.toml` are still empty. The simulation dependencies are pinned.
 
 ### Prerequisites
 
-To be defined (planned: Python, MuJoCo/MJX, a compatible GPU). Versions are not pinned.
+- Python 3.12.
+- CPU: any machine. Headless rendering uses `osmesa` (`libosmesa6`).
+- GPU (not tested yet): NVIDIA GPU with a CUDA 12 capable driver (>= 525.60.13). Headless rendering uses `egl`.
+
+Versions of MuJoCo, MJX, JAX and their dependencies are pinned in `sim/mujoco/requirements.txt`.
 
 ### Installation
 
-Not available (planned).
+```bash
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -r sim/mujoco/requirements.txt
+python -c "import mujoco, mujoco.mjx; print(mujoco.__version__)"   # 3.3.2
+```
+
+GPU: add the CUDA extra with `pip install -c sim/mujoco/requirements.txt "jax[cuda12]"`.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

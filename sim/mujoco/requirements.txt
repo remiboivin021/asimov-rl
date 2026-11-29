@@ -1,0 +1,31 @@
+# Pinned simulation dependencies (issue #37). Single source of truth for versions.
+#
+# Target Python: 3.12 (resolved and tested on 3.12.3, Ubuntu 24.04).
+# Target GPU:    NVIDIA, CUDA 12 stack, driver >= 525.60.13 (JAX CUDA 12 wheel requirement).
+#                GPU install adds the JAX CUDA extra on top of this file:
+#                  pip install -c sim/mujoco/requirements.txt "jax[cuda12]"
+#                Not tested on GPU yet. CPU works on any machine.
+# Headless rendering: MUJOCO_GL=egl (GPU) or osmesa (CPU, needs libosmesa6).
+#
+# mujoco and mujoco-mjx must share the same version.
+# Install: pip install -r sim/mujoco/requirements.txt
+
+# Direct dependencies
+jax==0.6.2
+jaxlib==0.6.2
+mujoco==3.3.2
+mujoco-mjx==3.3.2
+
+# Transitive dependencies (resolved from the four above, CPU install)
+absl-py==2.5.1
+etils==1.15.0
+fsspec==2026.9.0
+glfw==2.11.0
+ml_dtypes==0.7.0
+numpy==2.5.5
+opt_einsum==3.4.0
+PyOpenGL==3.1.10
+scipy==1.18.1
+trimesh==5.2.2
+typing_extensions==4.16.0
+zipp==4.1.2

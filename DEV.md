@@ -23,7 +23,7 @@ asimov-rl/
 ├── sim/
 │   ├── mujoco/                  # MuJoCo / MJX simulation
 │   │   ├── main.py              # entry point (empty)
-│   │   ├── requirements.txt     # dependencies (empty)
+│   │   ├── requirements.txt     # pinned simulation dependencies
 │   │   ├── models/asimov.xml    # humanoid model (empty)
 │   │   └── worlds/scene.xml     # scene (empty)
 │   └── gazebo/                  # models, plugins, worlds (placeholders only)
@@ -41,7 +41,7 @@ Python packages under `src/nodes/` contain only `__init__.py` files.
 
 ## Prerequisites
 
-Not pinned yet. Planned stack: Python, MuJoCo with MJX (JAX), PyTorch, LeRobot, and a compatible GPU. Versions will be pinned in `sim/mujoco/requirements.txt` and `src/pyproject.toml` when they exist.
+Python 3.12. GPU (not tested yet): NVIDIA with a CUDA 12 capable driver (>= 525.60.13). MuJoCo, MJX, JAX and their dependencies are pinned in `sim/mujoco/requirements.txt`, the single place to bump them. PyTorch and LeRobot are planned and not pinned yet.
 
 ## Setup
 
@@ -50,7 +50,12 @@ git clone https://github.com/synobotix/asimov-rl
 cd asimov-rl
 ```
 
-No dependency installation is available: `sim/mujoco/requirements.txt` and `src/pyproject.toml` are empty.
+```bash
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -r sim/mujoco/requirements.txt
+```
+
+GPU: add the CUDA extra with `pip install -c sim/mujoco/requirements.txt "jax[cuda12]"`. `src/pyproject.toml` is still empty.
 
 ## Build, run and test
 
